@@ -115,15 +115,3 @@ focus-box.exe
 ```
 
 Nothing else is needed: no libraries, no data files, no configuration.
-
-## Known limitations
-
-- Option 1 never returns. The loop inside `Times` has no exit, so once the counter starts you have to close the window to get out.
-- The countdown cannot be paused, cancelled or restarted from the keyboard.
-- There is no input validation anywhere. Typing a letter where a number is expected puts `cin` into a failed state; `cin` then keeps failing, the menu prints again and again without reading anything, and the program has to be closed.
-- Times are printed without leading zeros, so `7:5:3` instead of `07:05:03`.
-- The clock wraps at 24 hours back to 0, so it shows a time of day rather than a total elapsed time.
-- `RandomNumber` uses `rand() % range`, which is slightly biased for ranges that do not divide evenly into the generator's output range. It is fine for a toy, not for anything that needs a fair draw.
-- `swap()` is used in `RandomNumber` but `<utility>` is not included. It compiles because another header brings it in, but the include is missing.
-- `system("cls")` and `Sleep()` mean the file does not build on Linux or macOS as written.
-- There is no way to keep the time between runs; every option starts by asking for its input again.
